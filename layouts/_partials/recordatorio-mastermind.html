@@ -1,0 +1,35 @@
+{{- /* A prompt people paste into ChatGPT, Claude or Gemini to put the Friday Mastermind on their calendar. It comes with
+   defaults, so the only answer it needs is "1". Takes site.Params.mastermind as context. The prompt is Markdown: copied
+   as is (AIs read it fine) and rendered for the preview. */ -}}
+{{- $prompt := printf `Ponme en el calendario el **Mastermind de Indie Hackers Puerto Rico**: todos los viernes de %s, hora de Puerto Rico (America/Puerto_Rico, UTC−4, sin cambio de horario), por %s: %s
+
+Usa estos defaults:
+
+- Evento semanal los viernes llamado "Mastermind Indie Hackers PR", con el enlace de Meet en la ubicación y en la descripción.
+- Dos recordatorios: el jueves a las 8:00 PM y 10 minutos antes de empezar.
+- En el calendario al que tengas acceso. Si no tienes ninguno, dame un archivo .ics listo para importar (TZID America/Puerto_Rico, una alarma VALARM por recordatorio) y 2 o 3 pasos cortos para añadirlo en mi teléfono.
+- Si sabes que vivo fuera de Puerto Rico, enséñame la hora en mi zona.
+
+Hazme una sola pregunta: resume el plan en una línea y dime "Contesta **1** para crearlo así, **2** para cambiar los recordatorios o **3** para cambiar el calendario". Si contesto 2 o 3, dame opciones numeradas para que solo tenga que escribir un número.
+
+Más información: %s#mastermind` .time .platform .meet site.Home.Permalink -}}
+<div class="mt-10 max-w-xl rounded-xl border-2 border-navy bg-white p-5 shadow-[6px_6px_0_var(--color-navy)] sm:p-6">
+  <h3 class="text-xl font-bold">Que no se te pase el viernes</h3>
+  <p class="mt-2 text-navy/75">
+    Copia el prompt y pégalo en ChatGPT, Claude o Gemini. Lo pone en tu calendario con el enlace del Meet y te recuerda
+    el jueves en la noche y 10 minutos antes. Solo contestas <strong>«1»</strong>.
+  </p>
+  {{/* Scrolls inside the card; the fade at the bottom says there's more. */}}
+  <div class="relative mt-5 overflow-hidden rounded-lg bg-(--prompt-bg) [--prompt-bg:color-mix(in_srgb,var(--color-navy)_5%,white)]">
+    <div class="prose prose-sm max-h-60 overflow-y-auto p-4 pb-8 text-navy [overflow-wrap:anywhere]
+      prose-p:my-2 prose-ul:my-2 prose-li:my-1 prose-strong:text-navy prose-a:text-navy marker:text-navy/60
+      [&>:first-child]:mt-0" tabindex="0" aria-label="Prompt de recordatorios">
+      {{ $prompt | markdownify }}
+    </div>
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-(--prompt-bg) to-transparent"></div>
+  </div>
+  <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+    <button type="button" class="btn-solid" data-copy-text="{{ $prompt }}" data-copied="¡Copiado! Pégalo en tu IA">Copiar prompt</button>
+    <a href="{{ .meet }}" class="font-semibold underline underline-offset-4 hover:text-flamboyan">Abrir el Meet</a>
+  </div>
+</div>

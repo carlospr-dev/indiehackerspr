@@ -22,7 +22,7 @@ Indie Hackers Puerto Rico es la comunidad local de Indie Hackers (indiehackers.c
 
 ## Datos clave
 {{ with site.Params.mastermind }}
-- Mastermind: cada viernes, {{ .time }} (hora de Puerto Rico), online por {{ .platform }}. Organiza {{ .host }}. Registro: {{ site.Params.links.luma }}
+- Mastermind: cada viernes, {{ .time }} (hora de Puerto Rico), online por {{ .platform }} ({{ .meet }}). Organiza {{ .host }}. Registro: {{ site.Params.links.luma }}
 {{- end }}
 - Slack de la comunidad ({{ site.Params.slackMembers }} personas): {{ site.Params.links.slack }}
 - Miembros en el sitio: {{ len hugo.Data.miembros }}. Lugares para trabajar remoto evaluados: {{ len hugo.Data.lugares }}.

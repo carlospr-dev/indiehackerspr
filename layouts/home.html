@@ -71,7 +71,7 @@
           <dt class="font-bold">Cuándo</dt>
           <dd>Viernes, {{ .time }} (hora de Puerto Rico)</dd>
           <dt class="font-bold">Dónde</dt>
-          <dd>Online por {{ .platform }}</dd>
+          <dd>Online por <a href="{{ .meet }}" class="underline underline-offset-4 hover:text-flamboyan">{{ .platform }}</a></dd>
           <dt class="font-bold">Organiza</dt>
           <dd>{{ .host }}</dd>
         </dl>
@@ -80,6 +80,7 @@
           <a href="{{ $links.luma }}" class="btn-solid">Regístrate en Luma</a>
           <a href="{{ $links.youtube }}" class="btn-outline">Ver charlas anteriores</a>
         </div>
+        {{ partial "recordatorio-mastermind.html" . }}
       </div>
       <figure>
         <div class="grid grid-cols-2 gap-4">

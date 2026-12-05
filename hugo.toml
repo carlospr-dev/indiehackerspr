@@ -29,6 +29,7 @@ copyright = 'Licencia Creative Commons Atribución-CompartirIgual 3.0'
     time = '10:00–11:00 AM'
     utcHour = 14
     platform = 'Google Meet'
+    meet = 'https://meet.google.com/gij-fwwj-ccn'
     host = 'Emanuel Rolon'
 
 # Only the blog gets a feed (outputs in content/blog/_index.md).
